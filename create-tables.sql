@@ -1,0 +1,21 @@
+USE EuroCloud;
+GO
+
+
+CREATE TABLE TblHPCusJobSite (
+    HPCusJobSite_Id INT IDENTITY(1,1) PRIMARY KEY,
+    HPCusJobSite_Code VARCHAR(50) NOT NULL,
+    HPCusJobSite_Name VARCHAR(100) NOT NULL,
+    HPCusJobSite_QRCode VARCHAR(255) NULL,
+    HPCusJobSite_BarCode VARCHAR(255) NULL,
+    HPCusJobSite_AcDe_Yn CHAR(1) NOT NULL DEFAULT 'Y'
+);
+
+
+CREATE TABLE TblDpApplComCo  (
+    HPCusJobSiteCo_Id INT IDENTITY(1,1) PRIMARY KEY,
+    HPCusJobSite_Id INT NOT NULL,
+    HPCusJobSiteCo_Code VARCHAR(50) NOT NULL,
+    HPCusJobSiteCo_Name VARCHAR(100) NOT NULL,
+    FOREIGN KEY (HPCusJobSite_Id) REFERENCES TblHPCusJobSite(HPCusJobSite_Id)
+);
